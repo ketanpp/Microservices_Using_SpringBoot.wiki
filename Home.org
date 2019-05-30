@@ -1,0 +1,133 @@
+Welcome to the Microservices_Using_SpringBoot wiki!
+
+*** Here i'll explain Basics of Microservice
+
+*** Microservices Architecture
+Microservices came in picture with requirement to break monolithic application to independent services .
+Following iamge shows Monolithic architecture vs Microservices Architecture
+ 
+![Monolithic vs Microservice](https://www.google.com/search?q=monolithic+vs+microservice&rlz=1C1GGRV_enIN788IN788&source=lnms&tbm=isch&sa=X&ved=0ahUKEwjzicCY6cLiAhW473MBHVq-DVAQ_AUIDigB&biw=1536&bih=794#imgrc=C3UAAdyRrhd48M:)
+
+Advantages of Microservices
+1] Accountability
+2] Technology independent: We can write microservices in any programming language like c#,Java,NodeJS etc  
+3] Microservices completely uses HTTP
+4] Microservices are loosly copupled so even if one service down it will not break complete flow
+Things needed for 
+* 
+*** ** * **API Gateway**
+API Gateway’s  features
+              1] authentication
+               2] security policy enhancement
+                3] load balancing
+                 4] dependency resolution
+In training we have used Netflix zuul API Gateway service
+
+
+
+
+
+
+
+***  Security (SSO/OAuth)
+OAuth stands for Open Authentication. It is token-based authentication on the internet
+We have used GitHub OAuth in training. In Siemens we have SAM OAuth
+For OAuth we need following things 
+
+ 1] clientID (This is  Provided by OAuth provider Server)
+2] clientSecret (This is  Provided by OAuth provider Server )
+3] accessTokenUri ( This is  Provided by OAuth provider Server )
+4] userAuthorizationUri  ( This is  Provided by OAuth provider Server )
+5] AuthenticationScheme ( Denotes Authentication scheme like Form based authentication)
+
+Important links 
+Java Spring BOOT  project initializer link
+1] https://start.spring.io/
+in this site we can create Spring boot maven project 
+ 
+As  shown above we need to give Group name,Artifact
+And  in dependency So for creating sample microservice we have to give Web in Depencies
+
+After clicking Generate Project it downloads project and we nned to import that project in eclipse
+As maven project 
+ 
+ 
+
+2]  https://github.com/Netflix/zuul Netflix zuul github project link
+
+*** REST API Training
+REST stands for Representational state transfer microservices uses REST API
+REST is fully uses HTTP it implement following CRUD Operations provide by HTTP
+1] GET: Used to retrieve data
+2] POST: Used to create data
+3] PUT: Used to update data
+4] DELETE: Used to delete data
+But I’ll show how to write it in C#
+
+
+
+
+
+
+
+
+
+How To Write REST API in C#
+1]Go to File->New->Project
+select ASP.NET Web Application
+1] Controller is REST end points we can add REST API by RMB on controller and add new Controller
+2] Model is model object (In MVC)
+Following is sample Controller(REST API)
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+
+namespace DMUServices.Controllers
+{
+    [RoutePrefix("api/Personal")]                        //RoutePrefix denotes Mapping for this REST End point so any API(GET/POST/PUT/DELETE) can access by given prefix
+
+    public class PersonalController : ApiController
+    {
+        public PersonalController()
+        {
+
+        }
+
+        //GET api/Personal/GetData
+        [HttpGet]                         //Denotes GET
+        [Route("Data")]                   //Mapping for GET
+        public String GetData()
+        {
+            return "In GET";
+        }
+        //POST api/Personal/Create
+        [HttpPost]                        // Denotes POST
+        [Route("Create")]                 // Mapping for POST
+        public String Create(string msg) //For Post We don't need to start function name with Post
+        {
+            return msg;
+        }
+
+        [HttpPut]                         // Denotes PUT
+        [Route("Update")]                 // Mapping for PUT
+        public String PutUpdate()
+        {
+            return "In Put";
+        }
+
+        [HttpDelete]                      // Denotes DELETE
+        [Route("Data")]                   // Mapping 
+        public String DeleteData()
+        {
+            return "In Delete";
+        }
+
+    }
+}
+
+To test this API we can use POSTMan tool
+ https://www.getpostman.com/downloads
